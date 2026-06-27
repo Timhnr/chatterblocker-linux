@@ -2,6 +2,11 @@
 
 Linux keyboard chatter blocker for faulty mechanical keyboards.
 
+This project is a Linux variant inspired by
+[FreneticLLC/KeyboardChatterBlocker](https://github.com/FreneticLLC/KeyboardChatterBlocker).
+If you are using Windows, use the original Windows project instead. This
+repository focuses on Linux support and does not reuse the original codebase.
+
 `chatterblocker-linux` reads one physical keyboard through `evdev`, grabs it so
 applications no longer see the raw broken events, and writes a filtered virtual
 keyboard through `uinput`. Fast duplicate key presses for the same key are
