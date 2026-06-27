@@ -1,0 +1,40 @@
+# Maintainer: chatterblocker-linux contributors
+
+pkgname=chatterblocker-linux
+pkgver=0.1.0
+pkgrel=12
+pkgdesc="Linux keyboard chatter blocker using evdev and uinput"
+arch=("any")
+license=("MIT")
+depends=("python" "python-evdev" "tk" "polkit")
+makedepends=("python-build" "python-installer" "python-setuptools" "python-wheel")
+checkdepends=("python-pytest")
+source=()
+sha256sums=()
+
+_project_root="$startdir/../.."
+
+build() {
+  cd "$_project_root"
+  rm -rf build dist
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$_project_root"
+  PYTHONPATH=src pytest
+}
+
+package() {
+  cd "$_project_root"
+  python -m installer --destdir="$pkgdir" dist/chatterblocker_linux-$pkgver-*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 examples/chatterblocker.json "$pkgdir/usr/share/doc/$pkgname/chatterblocker.json"
+  install -Dm644 packaging/linux/chatterblocker-linux.desktop \
+    "$pkgdir/usr/share/applications/chatterblocker-linux.desktop"
+  install -Dm644 packaging/linux/chatterblocker-linux.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/chatterblocker-linux.svg"
+  install -Dm644 systemd/chatterblocker-linux.service \
+    "$pkgdir/usr/lib/systemd/system/chatterblocker-linux.service"
+}

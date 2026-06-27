@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ChatterBlocker Linux
+Comment=Configure keyboard chatter blocking
+Comment[de]=Tastatur-Chatterblocking konfigurieren
+Exec=chatterblocker-linux-gui
+Icon=chatterblocker-linux
+Terminal=false
+Categories=Settings;
+Keywords=keyboard;chatter;debounce;evdev;uinput;
+Keywords[de]=Tastatur;Chatter;Prellen;Entprellen;evdev;uinput;
+StartupNotify=true

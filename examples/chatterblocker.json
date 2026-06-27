@@ -1,0 +1,8 @@
+{
+  "device": "/dev/input/event0",
+  "grab": true,
+  "language": "en",
+  "per_key_threshold_ms": {},
+  "threshold_ms": 40.0,
+  "verbose": false
+}

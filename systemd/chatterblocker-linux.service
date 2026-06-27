@@ -1,0 +1,12 @@
+[Unit]
+Description=Linux keyboard chatter blocker
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/chatterblocker-linux --config /etc/chatterblocker-linux.json --retry-seconds 2
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

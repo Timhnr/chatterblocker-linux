@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatterblocker-linux"
+version = "0.1.0"
+description = "Linux keyboard chatter blocker using evdev and uinput"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "chatterblocker-linux contributors" }]
+dependencies = ["evdev>=1.6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+chatterblocker-linux = "chatterblocker_linux.cli:main"
+chatterblocker-linux-gui = "chatterblocker_linux.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
